@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-441-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4414",
+  "ontologySha256": "553ce1bbc73b338e38a65014cf071626596d35fe9cfae8ddc0533557f39fff0f",
+  "ontologyMetadataSha256": "81b5a6072d7597a114032b4816bb2f4b4af3e62ee046346aaba58f7ae7d3c91e",
+  "sdkTreeSha256": "6f2f60d9277e4c934d3971ce868fdd81ba342bada43c37b1fae44748be374825",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fdaa3573b338fb892e61b303136c79ca68a5c3bd8c000d08eacd46428af5d8d7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2afa8a7c64921d36053f8f18a9537f821aa23a177e7e53300b3904afce1d50d9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1ede77ff2422790e19246c5eef1bbf253e54e565a0bb8eec65227dbf7aef664d"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernedJob.ts",
+      "sha256": "5e301c08847417d5b2d261ddab5a9628d13d731ece7f54ea7be4fa78220ceb69"
+    },
+    {
+      "path": "sdk/ontology/actions/assignRobotToBatch.ts",
+      "sha256": "c4038eb62a43ae69d05c4707527a1a609e8a11e520f8699f62260a0b1db2928f"
+    },
+    {
+      "path": "sdk/ontology/actions/completeBatchProduction.ts",
+      "sha256": "9f53ab2cd3ed95c83daf75093d8371c30e561961dea091114fc468cf1c07c09b"
+    },
+    {
+      "path": "sdk/ontology/actions/logPreparationStep.ts",
+      "sha256": "fbfca5436c780e364ced5e0e9df104c865da1d8f7dc9e71bffe6e9d8bc2d8ca0"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeProductionAction.ts",
+      "sha256": "44098e184e5f1389a4fb664b61c244d889f75cd97fa7069b5681a63d48951261"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNewPatron.ts",
+      "sha256": "7d1366b72cf7f82d30eec744717ebb8ee6f3925dfd97a7b3e29e6427204409c3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "13247394ffb0ad0197179065c9ef847b9a48ca8cf6249e0bbb33d659dedf97ce"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "11f0bec27d4ee4ca4250f809fcd51a3332871e83363dc192b2f8ce3f20c1ad1a"
+    },
+    {
+      "path": "sdk/ontology/objects/DocumentBatch.ts",
+      "sha256": "231ce0c56eae6d672dda7798bca429f1a0934c9d441e7bc706cabede4901f45f"
+    },
+    {
+      "path": "sdk/ontology/objects/PatronProfile.ts",
+      "sha256": "855ef20d307cd37e92f8d5a088878fc75d2a8e21764021c002aba9f618bc0bfb"
+    },
+    {
+      "path": "sdk/ontology/objects/PreparationRecord.ts",
+      "sha256": "cb675a99281a684b1f7bcfcbdbb3a7caf7753e6b64898f238211394f074450c8"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionRobot.ts",
+      "sha256": "08a26508ebdf84c1f60beb81cd4077f5f3503c6702a051a5322b431d57b93a08"
+    },
+    {
+      "path": "sdk/ontology/objects/ScribingGovernor.ts",
+      "sha256": "751ecace50dd19ebbbafa0c94d938c021ac2338f4beeab8f9de8c76404959f9a"
+    },
+    {
+      "path": "sdk/ontology/objects/ScribingJob.ts",
+      "sha256": "c0c74c2b4e4be7e9615d18b0fc40f826a5720eade38b0e17cca796fd761d87c2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
