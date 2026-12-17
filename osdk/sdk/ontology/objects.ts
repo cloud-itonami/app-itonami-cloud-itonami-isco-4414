@@ -1,6 +1,6 @@
-export { DocumentBatch } from './objects/DocumentBatch.js';
-export { PatronProfile } from './objects/PatronProfile.js';
-export { PreparationRecord } from './objects/PreparationRecord.js';
-export { ProductionRobot } from './objects/ProductionRobot.js';
-export { ScribingGovernor } from './objects/ScribingGovernor.js';
-export { ScribingJob } from './objects/ScribingJob.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco4414ConceptNode } from './objects/Isco4414ConceptNode.js';
+export { Isco4414CrosswalkEdge } from './objects/Isco4414CrosswalkEdge.js';
+export { Isco4414Receipt } from './objects/Isco4414Receipt.js';
+export { Isco4414SchemeEntry } from './objects/Isco4414SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

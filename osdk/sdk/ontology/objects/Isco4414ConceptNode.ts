@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ScribingJob } from './ScribingJob.js';
-import type { ProductionRobot } from './ProductionRobot.js';
+import type { Isco4414SchemeEntry } from './Isco4414SchemeEntry.js';
+import type { Isco4414CrosswalkEdge } from './Isco4414CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DocumentBatch {
+export namespace Isco4414ConceptNode {
   export type PropertyKeys =
-    | 'batchId'
-    | 'batchName'
-    | 'completedAt'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobCount'
-    | 'jobId'
-    | 'robotId'
-    | 'startedAt'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<ScribingJob>;
-    readonly robotBatches: ProductionRobot.ObjectSet;
+    readonly crosswalkEdges: Isco4414CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4414SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ClassificationCode'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +91,33 @@ export namespace DocumentBatch {
     /**
      *   property status: active
      *
-     *   display name: 'JobCount'
+     *   display name: 'HierarchyDepth'
      */
-    readonly jobCount: $PropType['integer'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace DocumentBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DocumentBatch, DocumentBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4414ConceptNode, Isco4414ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DocumentBatch.Props = keyof DocumentBatch.Props,
-  > = $Osdk.Instance<DocumentBatch, OPTIONS, K>;
+    K extends keyof Isco4414ConceptNode.Props = keyof Isco4414ConceptNode.Props,
+  > = $Osdk.Instance<Isco4414ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DocumentBatch.Props = keyof DocumentBatch.Props,
+    K extends keyof Isco4414ConceptNode.Props = keyof Isco4414ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DocumentBatch extends $ObjectTypeDefinition {
+export interface Isco4414ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DocumentBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isco4414ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DocumentBatch.ObjectSet;
-    props: DocumentBatch.Props;
-    linksType: DocumentBatch.Links;
-    strictProps: DocumentBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'DocumentBatch';
-    description: 'A grouped set of scribing jobs processed together on the production robot for efficiency.';
-    displayName: 'Document Batch';
+    objectSet: Isco4414ConceptNode.ObjectSet;
+    props: Isco4414ConceptNode.Props;
+    linksType: Isco4414ConceptNode.Links;
+    strictProps: Isco4414ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco4414ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-4414 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +169,43 @@ export interface DocumentBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<ScribingJob, false>;
-      robotBatches: $ObjectMetadata.Link<ProductionRobot, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco4414CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4414SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalLabel'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchName'
+       *   display name: 'CanonicalTargetId'
        */
-      batchName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ClassificationCode'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +233,33 @@ export interface DocumentBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobCount'
+       *   display name: 'HierarchyDepth'
        */
-      jobCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'ParentConceptCode'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface DocumentBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DocumentBatch';
+    rid: 'ri.Isco4414ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DocumentBatch = {
+export const Isco4414ConceptNode = {
   type: 'object',
-  apiName: 'DocumentBatch',
+  apiName: 'Isco4414ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DocumentBatch',
+    rid: 'ri.Isco4414ConceptNode',
   },
-} satisfies DocumentBatch & { internalDoNotUseMetadata: { rid: string } } as DocumentBatch;
+} satisfies Isco4414ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco4414ConceptNode;

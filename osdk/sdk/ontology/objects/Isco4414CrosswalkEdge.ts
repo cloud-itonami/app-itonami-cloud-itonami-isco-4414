@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ScribingJob } from './ScribingJob.js';
+import type { Isco4414ConceptNode } from './Isco4414ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PatronProfile {
+export namespace Isco4414CrosswalkEdge {
   export type PropertyKeys =
-    | 'contactEmail'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'displayName'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'patronId'
-    | 'preferredTurnaround'
-    | 'registrationDate'
-    | 'totalJobsCompleted'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly patronJobs: ScribingJob.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4414ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContactEmail'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contactEmail: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +58,9 @@ export namespace PatronProfile {
     /**
      *   property status: active
      *
-     *   display name: 'DisplayName'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly displayName: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace PatronProfile {
     /**
      *   property status: active
      *
-     *   display name: 'PatronId'
+     *   display name: 'MappingRelation'
      */
-    readonly patronId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreferredTurnaround'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly preferredTurnaround: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalJobsCompleted'
+     *   display name: 'TargetConceptCode'
      */
-    readonly totalJobsCompleted: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace PatronProfile {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PatronProfile, PatronProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4414CrosswalkEdge, Isco4414CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PatronProfile.Props = keyof PatronProfile.Props,
-  > = $Osdk.Instance<PatronProfile, OPTIONS, K>;
+    K extends keyof Isco4414CrosswalkEdge.Props = keyof Isco4414CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4414CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PatronProfile.Props = keyof PatronProfile.Props,
+    K extends keyof Isco4414CrosswalkEdge.Props = keyof Isco4414CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PatronProfile extends $ObjectTypeDefinition {
+export interface Isco4414CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PatronProfile';
-  primaryKeyApiName: 'patronId';
+  apiName: 'Isco4414CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PatronProfile.ObjectSet;
-    props: PatronProfile.Props;
-    linksType: PatronProfile.Links;
-    strictProps: PatronProfile.StrictProps;
-    requiredProps: 'patronId';
-    apiName: 'PatronProfile';
-    description: 'A registered profile for individuals or entities who request scribing and document preparation services.';
-    displayName: 'Patron Profile';
+    objectSet: Isco4414CrosswalkEdge.ObjectSet;
+    props: Isco4414CrosswalkEdge.Props;
+    linksType: Isco4414CrosswalkEdge.Links;
+    strictProps: Isco4414CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4414CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4414 concepts to external registries.';
+    displayName: 'ISCO-4414 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface PatronProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      patronJobs: $ObjectMetadata.Link<ScribingJob, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco4414ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'patronId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContactEmail'
+       *   display name: 'CanonicalTargetId'
        */
-      contactEmail: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +193,9 @@ export interface PatronProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisplayName'
+       *   display name: 'CrosswalkEdgeId'
        */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface PatronProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PatronId'
+       *   display name: 'MappingRelation'
        */
-      patronId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreferredTurnaround'
+       *   display name: 'OntologyVerificationState'
        */
-      preferredTurnaround: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalJobsCompleted'
+       *   display name: 'TargetConceptCode'
        */
-      totalJobsCompleted: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface PatronProfile extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PatronProfile';
+    rid: 'ri.Isco4414CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'patronId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PatronProfile = {
+export const Isco4414CrosswalkEdge = {
   type: 'object',
-  apiName: 'PatronProfile',
+  apiName: 'Isco4414CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'patronId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PatronProfile',
+    rid: 'ri.Isco4414CrosswalkEdge',
   },
-} satisfies PatronProfile & { internalDoNotUseMetadata: { rid: string } } as PatronProfile;
+} satisfies Isco4414CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4414CrosswalkEdge;

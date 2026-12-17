@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-4414" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-441-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.scribingdocumentpreparation" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco4414" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco4414" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Scribing & Document Preparation Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for an independent scribing and document-preparation practice where a printing/binding/certified-copy robot produces physical documents under a governor-gated actor, maintaining its own prepa" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/scribing-document-preparation-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-4414 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-4414: cloud-itonami-isco-4414" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco4414ToRepositoryAnchor",
+    "fromObject": "Isco4414SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco4414ToCanonicalParent",
+    "fromObject": "Isco4414SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-4414-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ScribingJob": "jobId",
-  "ProductionRobot": "robotId",
-  "ScribingGovernor": "governorId",
-  "PreparationRecord": "recordId",
-  "DocumentBatch": "batchId",
-  "PatronProfile": "patronId"
+  "Isco4414SchemeEntry": "schemeEntryId",
+  "Isco4414ConceptNode": "conceptNodeId",
+  "Isco4414CrosswalkEdge": "crosswalkEdgeId",
+  "Isco4414Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "propose-production-action": {
-    "objectType": "ScribingJob",
-    "primaryKey": "jobId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco4414SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-governed-job": {
-    "objectType": "ScribingJob",
-    "primaryKey": "jobId"
+  "register-concept-node": {
+    "objectType": "Isco4414ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "assign-robot-to-batch": {
-    "objectType": "DocumentBatch",
-    "primaryKey": "batchId"
-  },
-  "log-preparation-step": {
-    "objectType": "PreparationRecord",
-    "primaryKey": "recordId"
-  },
-  "register-new-patron": {
-    "objectType": "PatronProfile",
-    "primaryKey": "patronId"
-  },
-  "complete-batch-production": {
-    "objectType": "DocumentBatch",
-    "primaryKey": "batchId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco4414CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
